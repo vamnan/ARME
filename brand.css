@@ -385,3 +385,15 @@ footer small { display: block; margin-top: 18px; color: var(--faint); font-size:
 @media (max-width: 480px) {
   .brand span { display: none; }
 }
+
+/* Post-session feedback band on the homepage */
+.feedback-band { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 36px 40px; }
+.feedback-band h2 { margin-bottom: .3em; }
+.feedback-band p { margin: 0; max-width: 560px; color: var(--muted); }
+.feedback-band .btn { flex: none; }
+@media (max-width: 800px) { .feedback-band { flex-direction: column; align-items: flex-start; padding: 26px 22px; } }
+
+.facts .meet-link { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+
+/* Workshop fee placeholder */
+.fee-tbr { margin: 6px 0 4px; font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; color: var(--text); }

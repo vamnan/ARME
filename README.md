@@ -3,8 +3,8 @@
 | File | What it is |
 |---|---|
 | `index.html` | Public registration page for the free webinar |
-| `feedback.html` | Post-webinar survey (6 questions) and starter-workshop waitlist. Share this link at the end of the webinar |
-| `workshop.html` | Starter workshop page (₹299/₹399). The button is controlled by `config.js` |
+| `feedback.html` | Retired. Post-webinar feedback is collected on a Google Form; put its link in `FEEDBACK_URL` in `config.js` |
+| `workshop.html` | Starter workshop page (fee shown as "yet to be revealed"). The button is controlled by `config.js` |
 | `terms.html`, `refund.html`, `privacy.html` | Policy pages. **Drafts**: review the [bracketed] items and remove the draft banner before taking payments |
 | `admin.html` | Admin dashboard: interest signals (survey, funnel, Go/Adjust/Stop bands) plus registrations |
 | `Code.gs` | Google Apps Script backend: stores registrations and survey responses in a Google Sheet |

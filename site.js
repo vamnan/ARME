@@ -16,6 +16,16 @@
   });
 })();
 
+// Point every [data-feedback-link] at the Google Form in config.js, and hide [data-feedback-block] areas when no link is set.
+(function () {
+  var url = String((window.APP_CONFIG || {}).FEEDBACK_URL || "").trim();
+  var ok = url.indexOf("https://") === 0;
+  document.querySelectorAll("[data-feedback-link]").forEach(function (a) {
+    if (ok) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  });
+  document.querySelectorAll("[data-feedback-block]").forEach(function (el) { el.hidden = !ok; });
+})();
+
 // Header border on scroll, top-edge progress bar, and blur-to-sharp reveal for below-the-fold content.
 (function () {
   var bar = document.querySelector(".progress");

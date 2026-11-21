@@ -18,7 +18,7 @@
   <div class="progress" aria-hidden="true"></div>
   <header class="topbar">
     <div class="wrap">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/brain-bulb-mark.png" alt=""><span>The AI-Ready Medical Teacher</span></a>
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/brain-bulb-mark.png" alt=""><b class="brand-acronym">ARME</b><span>AI-Ready Medical Educator</span></a>
       <nav><a href="index.html">Webinar</a><a href="workshop.html" aria-current="page">Starter workshop</a></nav>
       <a class="btn btn-sm nav-cta" href="#register">Register</a>
     </div>
@@ -48,7 +48,7 @@
           <dt>Format</dt><dd>Live online, hands-on</dd>
           <dt>Seats</dt><dd>40, so everyone gets help</dd>
           <dt>For</dt><dd>Medical faculty, all specialties</dd>
-          <dt>Fee</dt><dd>₹399 (₹299 for webinar attendees)</dd>
+          <dt>Fee</dt><dd>Yet to be revealed</dd>
         </dl>
       </aside>
     </div>
@@ -110,10 +110,9 @@
       </div>
       <div class="card" id="register">
         <h3>Register</h3>
-        <div class="price">₹399</div>
-        <p class="note" style="margin-top:4px">Webinar attendees: use the ₹299 link shared in the WhatsApp group (valid until registration closes).</p>
+        <p class="fee-tbr">Fee: yet to be revealed</p>
         <div id="payArea" style="margin-top:14px"></div>
-        <p class="note">Payment is handled by Razorpay. By registering you accept the <a href="terms.html">terms</a> and <a href="refund.html">refund policy</a>.</p>
+        <p class="note">By registering you accept the <a href="terms.html">terms</a> and <a href="refund.html">refund policy</a>.</p>
       </div>
     </div>
   </section>
@@ -121,14 +120,14 @@
   <section class="alt">
     <div class="wrap">
       <h2>Frequently <em>asked</em></h2>
-      <details class="faq"><summary>Will there be a recording?</summary><p>Yes, for paid participants only, available for 14 days after the workshop.</p></details>
+      <details class="faq"><summary>Will there be a recording?</summary><p>Yes, for registered participants only, available for 14 days after the workshop.</p></details>
       <details class="faq"><summary>Do I need to know anything about AI?</summary><p>No. If you attended the free webinar, you have more than enough background. The workshop is hands-on from the start.</p></details>
       <details class="faq"><summary>Can I use my own students' data or a real patient case?</summary><p>No. The workshop uses fictional cases only, and no student or patient information is entered into any AI tool.</p></details>
-      <details class="faq"><summary>What if I cannot attend after paying?</summary><p>See the <a href="refund.html">refund policy</a>. Questions: <span data-contact></span>.</p></details>
+      <details class="faq"><summary>What if I cannot attend after registering?</summary><p>See the <a href="refund.html">refund policy</a>. Questions: <span data-contact></span>.</p></details>
     </div>
   </section>
 
-  <footer><span class="footer-brand"><img src="assets/brain-bulb-mark.png" alt="">The AI-Ready Medical Teacher</span>
+  <footer><span class="footer-brand"><img src="assets/brain-bulb-mark.png" alt=""><b class="brand-acronym">ARME</b> AI-Ready Medical Educator</span>
     <nav><a href="index.html">Webinar</a><a href="workshop.html">Starter workshop</a><a href="terms.html">Terms</a><a href="refund.html">Refund policy</a><a href="privacy.html">Privacy</a></nav>
   </footer>
 
@@ -147,10 +146,10 @@
         if (/^https:\/\//.test(payUrl)) {
           var a = document.createElement("a");
           a.className = "btn"; a.href = payUrl; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = "Pay ₹399 and register";
+          a.textContent = "Register";
           area.appendChild(a);
         } else {
-          area.innerHTML = '<p class="note">The payment link will appear here shortly.</p>';
+          area.innerHTML = '<p class="note">The registration link will appear here shortly.</p>';
         }
         var cta = document.createElement("a");
         cta.className = "btn"; cta.href = "#register"; cta.textContent = "Register now";
@@ -160,7 +159,7 @@
         area.innerHTML = '<p class="note">Registration for this workshop has closed.</p>';
       } else {
         area.innerHTML = '<button class="btn" type="button" disabled>Registration opens soon</button>' +
-          '<p class="note">Attended the webinar? Join the waitlist through the <a href="feedback.html">feedback form</a> to hear first.</p>';
+          '<p class="note">Attended the webinar? You will hear first in the WhatsApp group when registration opens.</p>';
       }
     })();
   </script>

@@ -34,12 +34,13 @@
       <div class="hero-cta">
         <a class="btn btn-lg" href="#register">Save my seat</a>
         <a class="link-ghost" href="#agenda">See the agenda →</a>
+        <a class="link-ghost" id="heroFeedback" href="#feedback" data-feedback-link hidden>Attended? Give feedback →</a>
       </div>
 
       <dl class="facts" aria-label="Session details">
         <div><dt>Date</dt><dd>Sat, 21 Nov<span>2026</span></dd></div>
-        <div><dt>Time</dt><dd>6:00 – 7:00 PM<span>IST, 60 minutes live</span></dd></div>
-        <div><dt>Platform</dt><dd>Google Meet<span>Link shared on WhatsApp</span></dd></div>
+        <div><dt>Time</dt><dd>6:30 – 7:30 PM<span>IST, 60 minutes live</span></dd></div>
+        <div><dt>Platform</dt><dd><a class="meet-link" href="https://meet.google.com/zsd-ryjv-evy" target="_blank" rel="noopener">Google Meet</a><span>Click to join on the day</span></dd></div>
         <div><dt>Cost</dt><dd>Free<span>Medical faculty, all specialties</span></dd></div>
       </dl>
     </div>
@@ -138,7 +139,7 @@
         <p>The webinar is free and runs live on Google Meet. Registration takes under a minute.</p>
         <div class="register-when">
           <span class="day">Saturday, 21 November 2026</span>
-          <span class="time">6:00 to 7:00 PM IST · Google Meet</span>
+          <span class="time">6:30 to 7:30 PM IST · <a href="https://meet.google.com/zsd-ryjv-evy" target="_blank" rel="noopener">Join on Google Meet</a></span>
         </div>
         <div class="emblem-medallion"><img src="assets/caduceus-emblem.png" alt="The AI-Ready Medical Educator (ARME) emblem: a caduceus crowned with a brain-bulb"></div>
       </div>
@@ -178,13 +179,17 @@
           <button class="btn" type="submit" id="submitBtn">Save my seat</button>
           <div id="formMsg" class="msg" role="status"></div>
           <div id="nextSteps" class="next-steps" hidden>
-            <h3>Two quick steps</h3>
+            <h3>Your joining details</h3>
             <div class="step">
-              <div><b>1. Join the WhatsApp group</b><span>The Google Meet link, reminders and session material are shared here.</span></div>
+              <div><b>1. Google Meet link</b><span>Join here on Saturday, 21 November at 6:30 PM IST. <a href="https://meet.google.com/zsd-ryjv-evy" target="_blank" rel="noopener">meet.google.com/zsd-ryjv-evy</a></span></div>
+              <a class="btn btn-sm" href="https://meet.google.com/zsd-ryjv-evy" target="_blank" rel="noopener">Open Google Meet</a>
+            </div>
+            <div class="step">
+              <div><b>2. Join the WhatsApp group</b><span>Reminders and session material are shared here.</span></div>
               <a class="btn btn-wa" href="https://chat.whatsapp.com/LxAS6HMD7XsHWfgJI4HHlN" target="_blank" rel="noopener">Join WhatsApp group</a>
             </div>
             <div class="step">
-              <div><b>2. Save the date</b><span>Saturday, 21 November 2026 · 6:00 to 7:00 PM IST</span></div>
+              <div><b>3. Save the date</b><span>Saturday, 21 November 2026 · 6:30 to 7:30 PM IST</span></div>
               <div class="cal-btns">
                 <a class="btn btn-sm" id="gcalBtn" target="_blank" rel="noopener">Google Calendar</a>
                 <button class="btn btn-sm btn-ghost" type="button" id="icsBtn">Outlook / Apple (.ics)</button>
@@ -193,6 +198,19 @@
           </div>
           <p class="note">Your details are used only for communication about this webinar and related sessions. See the <a href="privacy.html">privacy notice</a>.</p>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="feedback" data-feedback-block hidden>
+    <div class="wrap">
+      <div class="feedback-band card">
+        <div>
+          <div class="kicker">After the session</div>
+          <h2>Attended the <em>webinar?</em></h2>
+          <p>A short form, two minutes. Your answers shape what comes next in the series.</p>
+        </div>
+        <a class="btn btn-lg" href="#feedback" data-feedback-link>Give feedback</a>
       </div>
     </div>
   </section>
@@ -206,7 +224,7 @@
       <div class="faq-list">
         <details class="faq"><summary>Do I need any technical background?</summary><p>No. The session is designed for faculty at any starting point.</p></details>
         <details class="faq"><summary>Is this session really free?</summary><p>Yes. The webinar is free and complete in itself.</p></details>
-        <details class="faq"><summary>How will I get the joining link?</summary><p>After you register, you will see a link to join the WhatsApp group where the Google Meet link, reminders and session material are shared.</p></details>
+        <details class="faq"><summary>How will I get the joining link?</summary><p>The session runs at <a href="https://meet.google.com/zsd-ryjv-evy" target="_blank" rel="noopener">meet.google.com/zsd-ryjv-evy</a>. The link is also in the calendar invite you can save after registering, and the WhatsApp group shares reminders and session material.</p></details>
         <details class="faq"><summary>Who can attend?</summary><p>Medical faculty from all specialties.</p></details>
       </div>
     </div>
@@ -222,17 +240,20 @@
   <script>
     if (RegAPI.demo) document.getElementById("demoBanner").hidden = false;
 
+    // Once the session has started, point people to the feedback form from the hero too.
+    if (Date.now() >= Date.UTC(2026, 10, 21, 13, 0) && String((window.APP_CONFIG || {}).FEEDBACK_URL || "").trim().indexOf("https://") === 0) document.getElementById("heroFeedback").hidden = false;
+
     var form = document.getElementById("regForm");
     var msg = document.getElementById("formMsg");
     var btn = document.getElementById("submitBtn");
 
-    // Calendar event: 21 Nov 2026, 6:00–7:00 PM IST = 12:30–13:30 UTC.
+    // Calendar event: 21 Nov 2026, 6:30–7:30 PM IST = 13:00–14:00 UTC.
     var EVENT = {
       title: "AI in the Day of a Medical Educator (webinar)",
-      start: "20261121T123000Z",
-      end: "20261121T133000Z",
-      details: "Free live webinar for medical faculty, on Google Meet. The Meet link is shared in the WhatsApp group: https://chat.whatsapp.com/LxAS6HMD7XsHWfgJI4HHlN",
-      location: "Google Meet (link in WhatsApp group)"
+      start: "20261121T130000Z",
+      end: "20261121T140000Z",
+      details: "Free live webinar for medical faculty. Join on Google Meet: https://meet.google.com/zsd-ryjv-evy  WhatsApp group for reminders: https://chat.whatsapp.com/LxAS6HMD7XsHWfgJI4HHlN",
+      location: "https://meet.google.com/zsd-ryjv-evy"
     };
     document.getElementById("gcalBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent(EVENT.title) + "&dates=" + EVENT.start + "/" + EVENT.end +

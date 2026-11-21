@@ -10,5 +10,9 @@ window.APP_CONFIG = {
   PAY_URL: "",
 
   // Contact email shown on the workshop and policy pages. Fill this in before going live.
-  CONTACT_EMAIL: ""
+  CONTACT_EMAIL: "",
+
+  // Your Google Form link for post-webinar feedback. The homepage "Give feedback" buttons open it.
+  // While this is empty, those buttons stay hidden.
+  FEEDBACK_URL: ""
 };
