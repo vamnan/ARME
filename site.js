@@ -11,7 +11,7 @@
       el.textContent = "";
       el.appendChild(a);
     } else {
-      el.textContent = "the contact email shared in the webinar WhatsApp group";
+      el.textContent = "the mobile number or email shared in the WhatsApp group";
     }
   });
 })();
