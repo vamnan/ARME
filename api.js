@@ -3,6 +3,7 @@
   var API_URL = (window.APP_CONFIG && window.APP_CONFIG.API_URL || "").trim();
   var DEMO_KEY = "webinar_demo_registrations";
   var DEMO_SURVEY_KEY = "webinar_demo_survey";
+  var DEMO_WORKSHOP_KEY = "workshop_demo_registrations";
   var demo = !API_URL;
 
   function demoRead(key) {
@@ -33,13 +34,15 @@
   async function submit(data) {
     if (demo) {
       if (data.type === "survey") return demoSurvey(data);
-      var rows = demoRead();
+      // Workshop sign-ups live in their own list, as they do in their own sheet tab on the server.
+      var key = data.type === "workshop" ? DEMO_WORKSHOP_KEY : DEMO_KEY;
+      var rows = demoRead(key);
       var email = String(data.email).toLowerCase();
       if (rows.some(function (r) { return String(r.email).toLowerCase() === email; })) {
         return { ok: true, duplicate: true };
       }
       rows.push(Object.assign({ timestamp: new Date().toISOString() }, data));
-      demoWrite(rows);
+      demoWrite(rows, key);
       return { ok: true };
     }
     // text/plain keeps this a "simple" request, so the browser skips the CORS preflight Apps Script can't answer.
@@ -52,7 +55,7 @@
   }
 
   async function list(adminKey) {
-    if (demo) return { ok: true, rows: demoRead(), survey: demoRead(DEMO_SURVEY_KEY) };
+    if (demo) return { ok: true, rows: demoRead(), workshop: demoRead(DEMO_WORKSHOP_KEY), survey: demoRead(DEMO_SURVEY_KEY) };
     var res = await fetch(API_URL + "?action=list&key=" + encodeURIComponent(adminKey));
     return res.json();
   }
@@ -65,6 +68,6 @@
       demoWrite(demoRead().concat(rows));
       if (survey) demoWrite(demoRead(DEMO_SURVEY_KEY).concat(survey), DEMO_SURVEY_KEY);
     },
-    clearDemo: function () { demoWrite([]); demoWrite([], DEMO_SURVEY_KEY); }
+    clearDemo: function () { demoWrite([]); demoWrite([], DEMO_SURVEY_KEY); demoWrite([], DEMO_WORKSHOP_KEY); }
   };
 })();

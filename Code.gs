@@ -1,4 +1,4 @@
-// Google Apps Script backend for the webinar registration site.
+// Google Apps Script backend for the ARME site: webinar and starter-workshop registrations.
 // Paste into Extensions → Apps Script of a Google Sheet, set the ADMIN_KEY script property,
 // and deploy as a Web app (Execute as: Me, Who has access: Anyone). See README.md.
 // After changing this file: Deploy → Manage deployments → Edit → Version: New version (keeps the same URL).
@@ -7,6 +7,10 @@ var SHEET_NAME = 'Registrations';
 var FIELDS = ['timestamp', 'name', 'email', 'mobile', 'institution', 'specialty', 'designation', 'aiUse', 'question', 'consent'];
 var HEADERS = ['Timestamp', 'Full name', 'Email', 'Mobile', 'Institution', 'Specialty', 'Designation', 'AI use', 'Question', 'Consent'];
 var MAX_LEN = { name: 120, email: 160, mobile: 20, institution: 200, specialty: 80, designation: 40, aiUse: 60, question: 1000 };
+
+// Starter-workshop registrations: same columns in their own tab, so webinar registrants can sign up here too.
+var WORKSHOP_SHEET = 'Workshop';
+var WORKSHOP_HEADERS = ['Timestamp', 'Full name', 'Email', 'Mobile', 'Institution', 'Specialty', 'Designation', 'AI use', 'Want covered (beyond objectives)', 'Consent'];
 
 // Post-webinar survey and starter-workshop waitlist.
 var SURVEY_SHEET = 'Survey';
@@ -54,10 +58,12 @@ function doPost(e) {
   if (data.website) return json_({ ok: true });
 
   if (data.type === 'survey') return saveSurvey_(data);
-  return saveRegistration_(data);
+  if (data.type === 'workshop') return saveRegistration_(data, WORKSHOP_SHEET, WORKSHOP_HEADERS);
+  return saveRegistration_(data, SHEET_NAME, HEADERS);
 }
 
-function saveRegistration_(data) {
+// One row per email within each tab: a repeat sign-up is reported as a duplicate, not added.
+function saveRegistration_(data, sheetName, headers) {
   var email = String(data.email || '').trim().toLowerCase();
   if (!data.name || !validEmail_(email) || !data.institution || !data.designation || data.consent !== true) {
     return json_({ ok: false, error: 'missing_fields' });
@@ -66,7 +72,7 @@ function saveRegistration_(data) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sh = getSheet_(SHEET_NAME, HEADERS);
+    var sh = getSheet_(sheetName, headers);
     var last = sh.getLastRow();
     if (last > 1) {
       var emails = sh.getRange(2, 3, last - 1, 1).getValues();
@@ -157,16 +163,18 @@ function doGet(e) {
   var key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
   if (!key || !e.parameter || e.parameter.key !== key) return json_({ ok: false, error: 'unauthorized' });
 
-  var rows = readRows_(SHEET_NAME, HEADERS, FIELDS, function (f, v) {
+  function regValue(f, v) {
     if (f === 'timestamp') return v instanceof Date ? v.toISOString() : String(v);
     if (f === 'consent') return v === 'Yes' || v === true;
     return String(v).replace(/^'/, '');
-  });
+  }
+  var rows = readRows_(SHEET_NAME, HEADERS, FIELDS, regValue);
+  var workshop = readRows_(WORKSHOP_SHEET, WORKSHOP_HEADERS, FIELDS, regValue);
   var survey = readRows_(SURVEY_SHEET, SURVEY_HEADERS, SURVEY_FIELDS, function (f, v) {
     if (f === 'timestamp') return v instanceof Date ? v.toISOString() : String(v);
     if (f === 'usefulness') return Number(v) || 0;
     if (f === 'waitlist') return v === 'Yes' || v === true;
     return String(v).replace(/^'/, '');
   });
-  return json_({ ok: true, rows: rows, survey: survey });
+  return json_({ ok: true, rows: rows, workshop: workshop, survey: survey });
 }

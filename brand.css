@@ -397,3 +397,16 @@ footer small { display: block; margin-top: 18px; color: var(--faint); font-size:
 
 /* Workshop fee placeholder */
 .fee-tbr { margin: 6px 0 4px; font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; color: var(--text); }
+
+/* Workshop front page */
+.hero-status { margin: 18px 0 0; width: 100%; display: flex; justify-content: center; }
+.register h3 { margin-top: 28px; }
+.register .price { margin-bottom: 14px; }
+
+/* Assignment and "Why ₹299" lists */
+.perks { list-style: none; padding: 0; margin: 14px 0 0; }
+.perks li { padding: 12px 0; border-top: 1px solid var(--border); color: var(--muted); }
+.perks li b { display: block; color: var(--text); font-weight: 500; margin-bottom: 2px; }
+.why-fee { margin: 26px 0 8px; padding: 20px 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.why-fee h3 { margin: 0; }
+.why-fee .perks li:last-child { padding-bottom: 0; }

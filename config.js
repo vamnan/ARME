@@ -3,10 +3,10 @@
 window.APP_CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbxUtNRH1gtGkEbjrNJjUSCntT50B_iZawqJfKnZn5hcowTbUy7cowS7Rumt3ErZgGxM/exec",
 
-  // Starter workshop page (workshop.html).
-  // WORKSHOP_STATUS: "soon" shows "Registration opens soon", "open" shows the pay button, "closed" shows that seats are closed.
-  WORKSHOP_STATUS: "soon",
-  // Public ₹399 Razorpay Payment Page link. Share the ₹299 attendee link only in WhatsApp and the follow-up email.
+  // Starter workshop, now on the front page (index.html).
+  // WORKSHOP_STATUS: "open" shows the registration form on the front page, "soon" and "closed" show a notice instead.
+  WORKSHOP_STATUS: "open",
+  // ₹299 payment-page link (for example a Razorpay Payment Page). When set, a "Pay ₹299" step appears after registering.
   PAY_URL: "",
 
   // Contact email shown on the workshop and policy pages. Fill this in before going live.
