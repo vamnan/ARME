@@ -411,9 +411,9 @@
     $("csvBtn").addEventListener("click", function () {
       var list = filtered();
       var workshop = $("eventSel").value === "workshop";
-      var head = ["Registered", "Name", "Email", "Mobile", "Institution", "Specialty", "Designation", "AI use", workshop ? "Want covered (beyond objectives)" : "Question", "Consent"];
+      var head = ["Registered", "Name", "Email", "Mobile", "Institution", "Specialty", "Designation", "AI use", workshop ? "Want covered (beyond objectives)" : "Question", "Consent"].concat(workshop ? ["Preferred slot"] : []);
       var csv = [head.join(",")].concat(list.map(function (r) {
-        return COLS.map(function (c) { return csvCell(c === "timestamp" ? new Date(r[c]).toISOString() : r[c]); }).concat(csvCell(r.consent ? "Yes" : "No")).join(",");
+        return COLS.map(function (c) { return csvCell(c === "timestamp" ? new Date(r[c]).toISOString() : r[c]); }).concat(csvCell(r.consent ? "Yes" : "No")).concat(workshop ? [csvCell(r.slot)] : []).join(",");
       })).join("\n");
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));

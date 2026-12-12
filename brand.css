@@ -410,3 +410,7 @@ footer small { display: block; margin-top: 18px; color: var(--faint); font-size:
 .why-fee { margin: 26px 0 8px; padding: 20px 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
 .why-fee h3 { margin: 0; }
 .why-fee .perks li:last-child { padding-bottom: 0; }
+
+/* Workshop slot choice (Dec 2026) */
+fieldset.field legend { font-weight: 500; font-size: .86rem; color: var(--text); margin-bottom: 7px; }
+fieldset.field legend .opt { color: var(--faint); font-weight: 400; }

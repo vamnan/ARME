@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-Assisted Teaching Workflow · Hands-on workshop for medical faculty · ARME</title>
-  <meta name="description" content="Two-hour hands-on starter workshop for medical faculty, December 2026: turn one NMC CBME competency into a verified, ready-to-teach session pack with AI assistance. Fee ₹299.">
+  <meta name="description" content="Two-hour hands-on starter workshop for medical faculty, 26–27 December 2026 (choose your slot): turn one NMC CBME competency into a verified, ready-to-teach session pack with AI assistance. Fee ₹299.">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/brain-bulb-mark.png">
   <meta name="theme-color" content="#121212">
@@ -38,8 +38,8 @@
       <p class="hero-status"><span class="status" id="statusPill">Registration open</span></p>
 
       <dl class="facts" aria-label="Workshop details">
-        <div><dt>Date</dt><dd>December 2026<span>Date to be announced</span></dd></div>
-        <div><dt>Time</dt><dd>To be announced<span>Based on popular opinion</span></dd></div>
+        <div><dt>Date</dt><dd>26–27 December 2026<span>Tentative · choose your slot</span></dd></div>
+        <div><dt>Time</dt><dd>Three slots<span>Sat evening · Sun morning · Sun evening</span></dd></div>
         <div><dt>Format</dt><dd>Live online<span>Hands-on, 40 seats</span></dd></div>
         <div><dt>Fee</dt><dd>₹299<span>Medical faculty, all specialties</span></dd></div>
       </dl>
@@ -77,7 +77,7 @@
         <div class="kicker">Registration</div>
         <h2>Reserve your <em>seat</em></h2>
         <div class="price">₹299</div>
-        <p>40 seats, so everyone gets help during the hands-on parts. If more people register, we run two batches. The date and payment link are shared in the WhatsApp group after you register.</p>
+        <p>40 seats, so everyone gets help during the hands-on parts. Pick the slot that suits you when you register; the tentative slots are on 26 and 27 December. Your confirmed slot and the payment link are shared in the WhatsApp group. Already registered? Submit the form again with the same email to choose your slot.</p>
         <div class="why-fee">
           <h3>Why ₹299?</h3>
           <ul class="perks">
@@ -115,6 +115,10 @@
               </select>
             </div>
           </div>
+          <fieldset class="field" id="slotField" hidden>
+            <legend>Choose your slot <span class="opt">(tentative)</span></legend>
+            <div class="choices" id="slotChoices"></div>
+          </fieldset>
           <div class="field"><label for="question">What would you like covered, apart from the objectives above? <span class="opt">(optional)</span></label><textarea id="question" name="question" maxlength="1000" placeholder="For example: making images for slides, writing case-based MCQs"></textarea></div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="consent"><input type="checkbox" id="consent" name="consent" required> I agree to the use of my details for communication about this workshop and related sessions.</label>
@@ -123,7 +127,7 @@
           <div id="nextSteps" class="next-steps" hidden>
             <h3>Next steps</h3>
             <div class="step">
-              <div><b>1. Join the WhatsApp group</b><span>The workshop date, payment link, reminders and materials are shared here.</span></div>
+              <div><b>1. Join the WhatsApp group</b><span>Your confirmed slot, payment link, reminders and materials are shared here.</span></div>
               <a class="btn btn-wa" href="https://chat.whatsapp.com/LxAS6HMD7XsHWfgJI4HHlN" target="_blank" rel="noopener">Join WhatsApp group</a>
             </div>
             <div class="step" id="payStep" hidden>
@@ -166,8 +170,8 @@
         <h2>Frequently <em>asked</em></h2>
       </div>
       <div class="faq-list">
-        <details class="faq"><summary>When is the workshop?</summary><p>In December 2026. The exact date and time will be set based on popular opinion and announced in the WhatsApp group.</p></details>
-        <details class="faq"><summary>What if many people register?</summary><p>We split participants into two batches, because the hands-on work needs close monitoring. Your batch and its date are confirmed in the WhatsApp group.</p></details>
+        <details class="faq"><summary>When is the workshop?</summary><p>Tentatively on Saturday 26 December (evening) and Sunday 27 December (morning and evening). You choose one slot when you register, and the confirmed slot is announced in the WhatsApp group.</p></details>
+        <details class="faq"><summary>What if many people register?</summary><p>The workshop runs in more than one slot, so each group stays small enough for close help during the hands-on work. Your slot is confirmed in the WhatsApp group.</p></details>
         <details class="faq"><summary>Do I need to know anything about AI?</summary><p>No. The workshop starts from the basics and is hands-on from the start.</p></details>
         <details class="faq"><summary>Will there be a recording?</summary><p>Yes. Registered participants can watch it for at least six months after the workshop.</p></details>
         <details class="faq"><summary>Can I use my own students' data or a real patient case?</summary><p>No. The workshop uses fictional cases only, and no student or patient information is entered into any AI tool.</p></details>
@@ -253,6 +257,26 @@
 
     function show(kind, text) { msg.className = "msg " + kind; msg.textContent = text; }
 
+    // Slot choices come from WORKSHOP_SLOTS in config.js.
+    var slots = Array.isArray(cfg.WORKSHOP_SLOTS) ? cfg.WORKSHOP_SLOTS.filter(function (s) { return String(s).trim(); }) : [];
+    if (slots.length) {
+      var box = document.getElementById("slotChoices");
+      slots.forEach(function (s, i) {
+        var lab = document.createElement("label");
+        var inp = document.createElement("input");
+        inp.type = "radio"; inp.name = "slot"; inp.value = String(s);
+        if (i === 0) inp.required = true;
+        lab.appendChild(inp);
+        lab.appendChild(document.createTextNode(" " + s));
+        box.appendChild(lab);
+      });
+      document.getElementById("slotField").hidden = false;
+    }
+    function chosenSlot() {
+      var c = form.querySelector('input[name="slot"]:checked');
+      return c ? c.value : "";
+    }
+
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var f = form.elements;
@@ -265,11 +289,13 @@
         specialty: f.specialty.value.trim(),
         designation: f.designation.value,
         question: f.question.value.trim(),
+        slot: chosenSlot(),
         consent: f.consent.checked,
         website: f.website.value
       };
       if (!data.name || !data.institution || !data.designation) return show("err", "Please fill in your name, institution and designation.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show("err", "Please enter a valid email address.");
+      if (slots.length && !data.slot) return show("err", "Please choose a slot.");
       if (!data.consent) return show("err", "Please tick the consent box to register.");
 
       btn.disabled = true; btn.textContent = "Saving…";
@@ -277,9 +303,11 @@
         var res = await RegAPI.submit(data);
         if (!res || !res.ok) throw new Error(res && res.error || "failed");
         form.reset();
-        show("ok", res.duplicate
+        show("ok", res.slotUpdated
+          ? "You're already registered with this email, and your slot choice is saved: " + data.slot + "."
+          : res.duplicate
           ? "You're already registered for the workshop with this email."
-          : "You're registered for AI-Assisted Teaching Workflow. The date and payment link follow in the WhatsApp group.");
+          : "You're registered for AI-Assisted Teaching Workflow" + (data.slot ? " (" + data.slot + ")" : "") + ". Your confirmed slot and the payment link follow in the WhatsApp group.");
         var next = document.getElementById("nextSteps");
         next.hidden = false;
         next.scrollIntoView({ behavior: "smooth", block: "center" });

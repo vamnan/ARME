@@ -6,6 +6,15 @@ window.APP_CONFIG = {
   // Starter workshop, now on the front page (index.html).
   // WORKSHOP_STATUS: "open" shows the registration form on the front page, "soon" and "closed" show a notice instead.
   WORKSHOP_STATUS: "open",
+
+  // Workshop slots that registrants choose from. Each label is stored as-is in the "Preferred slot" column
+  // of the Workshop tab, so to change a time just edit the label here (no Apps Script redeploy needed).
+  // Leave the list empty to hide the slot question.
+  WORKSHOP_SLOTS: [
+    "Sat 26 Dec · 6:00–8:00 PM IST",
+    "Sun 27 Dec · 10:00 AM–12:00 PM IST",
+    "Sun 27 Dec · 6:00–8:00 PM IST"
+  ],
   // ₹299 payment-page link (for example a Razorpay Payment Page). When set, a "Pay ₹299" step appears after registering.
   PAY_URL: "",
 

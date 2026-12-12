@@ -57,6 +57,13 @@ The public pages load `styles.css` and then `brand.css`, which sets the editoria
 
 Earlier themes are kept for switching back: `brand-gold-v1.css` (previous black-and-gold) and `brand-navy.css` (navy). Copy either over `brand.css`. The pre-redesign pages are in `_backup_2026-10-31`.
 
+## Workshop slots
+
+- Registrants choose a slot on the front page. The choices come from `WORKSHOP_SLOTS` in `config.js`; edit a label there to change a time (no Apps Script redeploy needed). An empty list hides the question.
+- The chosen slot is saved in a **Preferred slot** column (column K) of the **Workshop** tab. The script adds that header the first time it runs.
+- Someone who registered before slots existed can submit the form again with the same email: their row is not duplicated, only their slot is saved.
+- Order when changing `Code.gs`: first **Deploy → Manage deployments → Edit → Version: New version**, then publish the site files. Otherwise the old script quietly drops the slot.
+
 ## Notes
 
 - Registering twice with the same email does not create a second row. A second survey response from the same email replaces the first.

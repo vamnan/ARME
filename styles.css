@@ -69,6 +69,8 @@ table.agenda { width: 100%; border-collapse: collapse; background: var(--card); 
 /* Form */
 .register { display: grid; grid-template-columns: 1fr 1.4fr; gap: 36px; align-items: start; }
 form .field { margin-bottom: 14px; }
+fieldset.field { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+fieldset.field legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: .9rem; }
 form label { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 5px; }
 form label .opt { font-weight: 400; color: var(--muted); }
 input[type=text], input[type=email], input[type=tel], input[type=password], input[type=search], select, textarea {

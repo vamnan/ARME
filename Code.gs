@@ -10,7 +10,10 @@ var MAX_LEN = { name: 120, email: 160, mobile: 20, institution: 200, specialty: 
 
 // Starter-workshop registrations: same columns in their own tab, so webinar registrants can sign up here too.
 var WORKSHOP_SHEET = 'Workshop';
-var WORKSHOP_HEADERS = ['Timestamp', 'Full name', 'Email', 'Mobile', 'Institution', 'Specialty', 'Designation', 'AI use', 'Want covered (beyond objectives)', 'Consent'];
+var WORKSHOP_HEADERS = ['Timestamp', 'Full name', 'Email', 'Mobile', 'Institution', 'Specialty', 'Designation', 'AI use', 'Want covered (beyond objectives)', 'Consent', 'Preferred slot'];
+var WORKSHOP_FIELDS = FIELDS.concat(['slot']);
+var SLOT_COL = 11; // column K of the Workshop tab
+var SLOT_MAX = 80;
 
 // Post-webinar survey and starter-workshop waitlist.
 var SURVEY_SHEET = 'Survey';
@@ -58,29 +61,41 @@ function doPost(e) {
   if (data.website) return json_({ ok: true });
 
   if (data.type === 'survey') return saveSurvey_(data);
-  if (data.type === 'workshop') return saveRegistration_(data, WORKSHOP_SHEET, WORKSHOP_HEADERS);
+  if (data.type === 'workshop') return saveRegistration_(data, WORKSHOP_SHEET, WORKSHOP_HEADERS, true);
   return saveRegistration_(data, SHEET_NAME, HEADERS);
 }
 
 // One row per email within each tab: a repeat sign-up is reported as a duplicate, not added.
-function saveRegistration_(data, sheetName, headers) {
+// In the Workshop tab a repeat sign-up that carries a slot updates that person's slot, so people who
+// registered before slots existed can pick one by submitting the form again with the same email.
+function saveRegistration_(data, sheetName, headers, withSlot) {
   var email = String(data.email || '').trim().toLowerCase();
   if (!data.name || !validEmail_(email) || !data.institution || !data.designation || data.consent !== true) {
     return json_({ ok: false, error: 'missing_fields' });
   }
 
+  var slot = withSlot ? clean_(data.slot, SLOT_MAX) : '';
+
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var sh = getSheet_(sheetName, headers);
+    // Tabs created before the slot column existed get its header added once.
+    if (withSlot && sh.getRange(1, SLOT_COL).getValue() === '') sh.getRange(1, SLOT_COL).setValue(headers[SLOT_COL - 1]);
     var last = sh.getLastRow();
     if (last > 1) {
       var emails = sh.getRange(2, 3, last - 1, 1).getValues();
       for (var i = 0; i < emails.length; i++) {
-        if (String(emails[i][0]).trim().toLowerCase() === email) return json_({ ok: true, duplicate: true });
+        if (String(emails[i][0]).trim().toLowerCase() === email) {
+          if (slot) {
+            sh.getRange(i + 2, SLOT_COL).setValue(slot);
+            return json_({ ok: true, duplicate: true, slotUpdated: true });
+          }
+          return json_({ ok: true, duplicate: true });
+        }
       }
     }
-    sh.appendRow([
+    var row = [
       new Date(),
       clean_(data.name, MAX_LEN.name),
       clean_(email, MAX_LEN.email),
@@ -91,7 +106,9 @@ function saveRegistration_(data, sheetName, headers) {
       clean_(data.aiUse, MAX_LEN.aiUse),
       clean_(data.question, MAX_LEN.question),
       'Yes'
-    ]);
+    ];
+    if (withSlot) row.push(slot);
+    sh.appendRow(row);
     return json_({ ok: true });
   } finally {
     lock.releaseLock();
@@ -154,7 +171,7 @@ function readRows_(sheetName, headers, fields, convert) {
   var values = getSheet_(sheetName, headers).getDataRange().getValues();
   return values.slice(1).map(function (r) {
     var o = {};
-    fields.forEach(function (f, i) { o[f] = convert(f, r[i]); });
+    fields.forEach(function (f, i) { o[f] = convert(f, r[i] == null ? '' : r[i]); });
     return o;
   });
 }
@@ -169,7 +186,7 @@ function doGet(e) {
     return String(v).replace(/^'/, '');
   }
   var rows = readRows_(SHEET_NAME, HEADERS, FIELDS, regValue);
-  var workshop = readRows_(WORKSHOP_SHEET, WORKSHOP_HEADERS, FIELDS, regValue);
+  var workshop = readRows_(WORKSHOP_SHEET, WORKSHOP_HEADERS, WORKSHOP_FIELDS, regValue);
   var survey = readRows_(SURVEY_SHEET, SURVEY_HEADERS, SURVEY_FIELDS, function (f, v) {
     if (f === 'timestamp') return v instanceof Date ? v.toISOString() : String(v);
     if (f === 'usefulness') return Number(v) || 0;

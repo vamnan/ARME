@@ -38,7 +38,14 @@
       var key = data.type === "workshop" ? DEMO_WORKSHOP_KEY : DEMO_KEY;
       var rows = demoRead(key);
       var email = String(data.email).toLowerCase();
-      if (rows.some(function (r) { return String(r.email).toLowerCase() === email; })) {
+      var at = rows.findIndex(function (r) { return String(r.email).toLowerCase() === email; });
+      if (at !== -1) {
+        // As on the server: a repeat workshop sign-up with a slot updates that person's slot.
+        if (data.type === "workshop" && data.slot) {
+          rows[at].slot = data.slot;
+          demoWrite(rows, key);
+          return { ok: true, duplicate: true, slotUpdated: true };
+        }
         return { ok: true, duplicate: true };
       }
       rows.push(Object.assign({ timestamp: new Date().toISOString() }, data));
