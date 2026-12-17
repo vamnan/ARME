@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-labelledby="t">
+  <title id="t">A neural network rising from an open book</title>
+  <!-- Placeholder hero illustration. Replace this file with your own artwork; keep the same name, or change the path in index.html. -->
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#E9DFC8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#E9DFC8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="260" cy="200" r="210" fill="url(#halo)"/>
+  <!-- connections -->
+  <g stroke="#2E75B6" stroke-opacity=".45" stroke-width="1.4" fill="none">
+    <path d="M150 300 L200 220 M150 300 L260 220 M150 300 L320 220 M210 300 L200 220 M210 300 L260 220 M210 300 L320 220 M310 300 L260 220 M310 300 L320 220 M310 300 L200 220 M370 300 L320 220 M370 300 L260 220 M370 300 L200 220"/>
+    <path d="M200 220 L230 140 M200 220 L290 140 M260 220 L230 140 M260 220 L290 140 M320 220 L230 140 M320 220 L290 140"/>
+    <path d="M230 140 L260 80 M290 140 L260 80"/>
+  </g>
+  <!-- nodes -->
+  <g fill="#FFFDF8" stroke="#1F4E79" stroke-width="2.4">
+    <circle cx="150" cy="300" r="9"/><circle cx="210" cy="300" r="9"/><circle cx="310" cy="300" r="9"/><circle cx="370" cy="300" r="9"/>
+    <circle cx="200" cy="220" r="11"/><circle cx="260" cy="220" r="11"/><circle cx="320" cy="220" r="11"/>
+    <circle cx="230" cy="140" r="12"/><circle cx="290" cy="140" r="12"/>
+  </g>
+  <g fill="#2E75B6"><circle cx="260" cy="220" r="4.5"/><circle cx="230" cy="140" r="4.5"/><circle cx="290" cy="140" r="4.5"/></g>
+  <!-- mortarboard as the output node -->
+  <g transform="translate(260 72)" stroke="#1F4E79" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M-38 0 L0 -18 L38 0 L0 18 Z" fill="#1F4E79"/>
+    <path d="M-22 8 V24 Q0 38 22 24 V8" fill="#FFFDF8"/>
+    <path d="M30 4 V26" fill="none" stroke="#B08A3E"/><circle cx="30" cy="29" r="3.5" fill="#B08A3E" stroke="none"/>
+  </g>
+  <!-- open book -->
+  <g stroke="#7A5E2C" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M260 336 Q205 308 120 318 V392 Q205 382 260 410 Z" fill="#FFFDF8"/>
+    <path d="M260 336 Q315 308 400 318 V392 Q315 382 260 410 Z" fill="#F6EFDF"/>
+    <path d="M260 336 V410" fill="none"/>
+  </g>
+  <g stroke="#B08A3E" stroke-opacity=".6" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M142 338 Q195 332 240 346 M142 354 Q195 348 240 362 M142 370 Q195 364 240 378"/>
+    <path d="M280 346 Q325 332 378 338 M280 362 Q325 348 378 354 M280 378 Q325 364 378 370"/>
+  </g>
+  <!-- sparks -->
+  <g fill="#B08A3E"><circle cx="118" cy="190" r="3"/><circle cx="404" cy="168" r="3"/><circle cx="380" cy="96" r="2.2"/><circle cx="138" cy="112" r="2.2"/></g>
+</svg>

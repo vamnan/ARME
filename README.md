@@ -51,6 +51,18 @@ Settings live in `config.js`:
 
 Razorpay Payment Pages collect the buyer's name, email and phone and keep the payment record. Match paid buyers to the waitlist by email, then type the paid-seat count and the live-attendee count (from the Meet report) into the admin dashboard to see the Go / Adjust / Stop bands.
 
+## Information-only front page (17 Dec 2026)
+
+`index.html` no longer takes registrations. It shows Workshop 1 with a countdown, the ARME journey so far, the next possible series, the facilitator, and the WhatsApp group as the only channel. It uses `cream.css` (cream background, neural-network and education pattern in `assets/pattern-neural-edu.svg`, navy and blue accents). The other pages still use `brand.css`.
+
+| Setting in `config.js` | What it does |
+|---|---|
+| `WORKSHOP1_START` | Date and time of Workshop 1, e.g. `"2027-01-10T18:00:00+05:30"`. Empty shows "Date to be announced" |
+| `NEXT_SERIES_START` | Same, for the next series card |
+| `WHATSAPP_URL` | Link for every "Join" button |
+
+To change the hero picture, replace `assets/illustrations/hero-network-book.svg`. To add a certification, copy the commented block under "AI certifications" in `index.html`.
+
 ## Look and feel
 
 The public pages load `styles.css` and then `brand.css`, which sets the editorial dark theme (redesigned 31 Oct 2026 from `design.md`: Instrument Serif headlines, Inter body text, champagne-gold accents, hairline borders). `site.js` adds the scroll progress bar, the header border on scroll and the fade-in of sections. `admin.html` loads only `styles.css`.

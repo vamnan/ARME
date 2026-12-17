@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+  <!-- ARME background tile: a faint neural network with small education icons. Repeats seamlessly. -->
+  <g fill="none" stroke="#1F4E79" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 40 L50 22 L104 58 L160 30 L214 64 L260 40"/>
+    <path d="M50 22 L70 96 L104 58 M160 30 L150 108 L214 64 M70 96 L150 108"/>
+    <path d="M70 96 L30 150 L0 140 M150 108 L196 160 L260 140 M30 150 L104 190 L196 160"/>
+    <path d="M104 190 L60 240 L0 220 M104 190 L170 236 L260 220 M196 160 L214 64"/>
+    <path d="M60 240 L50 282 M170 236 L160 290 M50 -20 L50 22 M160 -30 L160 30"/>
+  </g>
+  <g fill="#1F4E79" fill-opacity=".16">
+    <circle cx="50" cy="22" r="3"/><circle cx="104" cy="58" r="2.5"/><circle cx="160" cy="30" r="3"/>
+    <circle cx="214" cy="64" r="2.5"/><circle cx="70" cy="96" r="3.5"/><circle cx="150" cy="108" r="3"/>
+    <circle cx="30" cy="150" r="2.5"/><circle cx="196" cy="160" r="3.5"/><circle cx="104" cy="190" r="3"/>
+    <circle cx="60" cy="240" r="2.5"/><circle cx="170" cy="236" r="3"/>
+  </g>
+  <g fill="none" stroke="#9A7A3C" stroke-opacity=".20" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- open book -->
+    <path d="M206 108 q10 -4 20 0 v18 q-10 -4 -20 0 z M226 108 q10 -4 20 0 v18 q-10 -4 -20 0"/>
+    <!-- mortarboard -->
+    <path d="M22 58 l18 -8 l18 8 l-18 8 z M30 62 v8 q10 6 20 0 v-8 M58 58 v10"/>
+    <!-- light bulb -->
+    <path d="M118 128 a10 10 0 1 1 14 0 q-3 3 -3 7 h-8 q0 -4 -3 -7 z M121 140 h8 M122 144 h6"/>
+  </g>
+</svg>
