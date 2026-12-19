@@ -168,3 +168,17 @@ footer nav { display: flex; gap: 18px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
 
 .facilitator h2, #next h2 { font-size: 2.3rem; }
+
+/* Text pages (privacy.html) */
+.narrow { max-width: 780px; }
+.page-hero { padding: 56px 0 0; }
+.page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.page-hero p { margin: 0; color: var(--muted); }
+.page-hero + section { padding-top: 28px; }
+.prose h2 { font-size: 1.6rem; margin-top: 1.5em; }
+.prose p, .prose li { color: var(--muted); }
+.prose li { margin-bottom: 8px; }
+
+/* Tablet header: keep the menu and WhatsApp button on one line */
+.topbar .btn { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1080px) { .topbar .brand span { display: none; } }

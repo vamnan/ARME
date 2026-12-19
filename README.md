@@ -1,13 +1,15 @@
-# Webinar registration site + admin dashboard
+# ARME site: information page + admin dashboard
 
 | File | What it is |
 |---|---|
-| `index.html` | Public registration page for the free webinar |
+| `index.html` | Front page, information only: Workshop 1, ARME journey, next series, facilitator and the WhatsApp group link. Styled by `cream.css` |
 | `feedback.html` | Retired. Post-webinar feedback is collected on a Google Form; put its link in `FEEDBACK_URL` in `config.js` |
-| `workshop.html` | Starter workshop page (fee shown as "yet to be revealed"). The button is controlled by `config.js` |
-| `terms.html`, `refund.html`, `privacy.html` | Policy pages. **Drafts**: review the [bracketed] items and remove the draft banner before taking payments |
-| `admin.html` | Admin dashboard: interest signals (survey, funnel, Go/Adjust/Stop bands) plus registrations |
-| `Code.gs` | Google Apps Script backend: stores registrations and survey responses in a Google Sheet |
+| `workshop.html` | Redirect to the front page, so old shared links still work |
+| `privacy.html` | Privacy notice |
+| `terms.html`, `refund.html` | Retired: all workshops are free. Both redirect to the front page |
+| `assets/Dr-K-V-Chakradhar-Academic-CV.pdf` | Public CV. To update it, replace this file and keep the same name |
+| `admin.html` | Admin dashboard. The switch at the top shows workshop or webinar registrations |
+| `Code.gs` | Google Apps Script backend: webinar registrations (Registrations tab), workshop registrations (Workshop tab) and survey responses. After editing, redeploy as a new version |
 | `config.js` | Backend URL, workshop status, payment link, contact email. Leave `API_URL` empty to try the site in demo mode |
 | `api.js`, `site.js`, `styles.css` | Shared code and styling |
 
@@ -46,7 +48,7 @@ Settings live in `config.js`:
 | Setting | What it does |
 |---|---|
 | `WORKSHOP_STATUS` | `"soon"`: button reads "Registration opens soon". `"open"`: shows the pay button. `"closed"`: registration closed |
-| `PAY_URL` | The public ₹399 Razorpay Payment Page link (starts with `https://`). Keep the ₹299 attendee link out of the site; share it in WhatsApp and the follow-up email |
+| `PAY_URL` | The ₹299 payment-page link (starts with `https://`). When set, a "Pay ₹299" step appears after registering |
 | `CONTACT_EMAIL` | Shown on the workshop and policy pages |
 
 Razorpay Payment Pages collect the buyer's name, email and phone and keep the payment record. Match paid buyers to the waitlist by email, then type the paid-seat count and the live-attendee count (from the Meet report) into the admin dashboard to see the Go / Adjust / Stop bands.
@@ -61,7 +63,7 @@ Razorpay Payment Pages collect the buyer's name, email and phone and keep the pa
 | `NEXT_SERIES_START` | Same, for the next series card |
 | `WHATSAPP_URL` | Link for every "Join" button |
 
-To change the hero picture, replace `assets/illustrations/hero-network-book.svg`. To add a certification, copy the commented block under "AI certifications" in `index.html`.
+To change the hero picture, replace `assets/illustrations/hero-network-book.svg`. To add a certification, copy the commented block under "Certifications and courses" in `index.html`.
 
 ## Look and feel
 
