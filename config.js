@@ -13,7 +13,7 @@ window.APP_CONFIG = {
 
   // Front-page countdowns. Use the date, time and IST offset, for example "2027-01-10T18:00:00+05:30".
   // Leave empty to show "to be announced" instead of a countdown.
-  WORKSHOP1_START: "",
+  WORKSHOP1_START: "2026-12-27T18:00:00+05:30",
   NEXT_SERIES_START: "",
 
   // Contact email shown on the workshop and policy pages. Fill this in before going live.

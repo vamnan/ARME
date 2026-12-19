@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ARME · AI-Ready Medical Educator series for medical faculty</title>
-  <meta name="description" content="ARME is a series of practical AI sessions for medical faculty. Workshop 1, AI-Assisted Teaching Workflow, is planned for Sunday 3 January 2027 and is free. All updates are shared in the ARME WhatsApp group.">
+  <meta name="description" content="ARME is a series of practical AI sessions for medical faculty. Workshop 1, AI-Assisted Teaching Workflow, is on Sunday 27 December 2026, 6 to 8 PM IST, and is free. All updates are shared in the ARME WhatsApp group.">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/brain-bulb-mark.png">
   <meta name="theme-color" content="#FBF7EE">
@@ -36,15 +36,15 @@
 
         <div class="countdown-card" aria-live="polite">
           <div class="label">Workshop 1 · AI-Assisted Teaching Workflow</div>
-          <h3 data-cd-title="w1">Sunday, 3 January 2027 (tentative)</h3>
+          <h3 data-cd-title="w1">Sunday, 27 December 2026 · 6 to 8 PM IST</h3>
           <div class="cd" data-cd="w1" hidden>
             <div><b data-u="d">00</b><span>Days</span></div>
             <div><b data-u="h">00</b><span>Hours</span></div>
             <div><b data-u="m">00</b><span>Minutes</span></div>
             <div><b data-u="s">00</b><span>Seconds</span></div>
           </div>
-          <p class="cd-tba" data-cd-tba="w1"><b>Free to attend.</b> The final date, time and joining link are shared in the WhatsApp group.</p>
           <p class="cd-when" data-cd-when="w1" hidden></p>
+          <p class="cd-tba" data-cd-tba="w1" style="margin-top:6px"><b>Free to attend.</b> The joining link is shared in the WhatsApp group.</p>
         </div>
 
         <div class="hero-cta">
@@ -61,7 +61,7 @@
   <section class="band" id="workshop">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker">Workshop 1 · January 2027</div>
+        <div class="kicker">Workshop 1 · Sunday 27 December 2026 · 6 to 8 PM IST</div>
         <h2>AI-Assisted Teaching <em>Workflow</em></h2>
         <p class="lead">From one competency to a ready-to-teach session. Participants bring a topic they teach and leave with a verified teaching pack they can use the following week.</p>
       </div>
@@ -113,9 +113,9 @@
             <!-- OPTIONAL: add attendance or feedback figures here if you wish to show them publicly. -->
           </li>
           <li class="next">
-            <time>January 2027</time>
+            <time>27 December 2026</time>
             <h3>Workshop 1: AI-Assisted Teaching Workflow</h3>
-            <p>The first hands-on workshop, free for medical faculty. Planned for Sunday 3 January; the final date and time will be confirmed in the WhatsApp group.</p>
+            <p>The first hands-on workshop, free for medical faculty. Sunday 27 December 2026, 6 to 8 PM IST, live online. The joining link will be shared in the WhatsApp group.</p>
           </li>
         </ol>
       </div>
@@ -273,8 +273,10 @@
         var title = document.querySelector('[data-cd-title="' + key + '"]');
         var when = document.querySelector('[data-cd-when="' + key + '"]');
         var end = new Date(start.getTime() + (endMinutes || 120) * 60000);
-        when.textContent = start.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" }) + " IST";
-        when.hidden = false; tba.hidden = true;
+        var tz = { timeZone: "Asia/Kolkata" };
+        function hm(d) { return d.toLocaleTimeString("en-IN", Object.assign({ hour: "numeric", minute: "2-digit", hour12: true }, tz)).toUpperCase(); }
+        when.textContent = start.toLocaleDateString("en-IN", Object.assign({ weekday: "long", day: "numeric", month: "long", year: "numeric" }, tz)) + ", " + hm(start) + " to " + hm(end) + " IST";
+        when.hidden = false; tba.hidden = (key !== "w1");
         function tick() {
           var now = Date.now(), ms = start - now;
           if (ms > 0) {

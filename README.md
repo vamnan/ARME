@@ -59,7 +59,7 @@ Razorpay Payment Pages collect the buyer's name, email and phone and keep the pa
 
 | Setting in `config.js` | What it does |
 |---|---|
-| `WORKSHOP1_START` | Date and time of Workshop 1, e.g. `"2027-01-10T18:00:00+05:30"`. Empty shows "Date to be announced" |
+| `WORKSHOP1_START` | Date and time of Workshop 1, currently `"2026-12-27T18:00:00+05:30"` (Sunday 27 Dec 2026, 6 PM IST). Empty shows "Date to be announced" |
 | `NEXT_SERIES_START` | Same, for the next series card |
 | `WHATSAPP_URL` | Link for every "Join" button |
 
