@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Library · ARME</title>
+  <meta name="description" content="Thirty ready-to-adapt AI prompts for medical college faculty. Choose your role and level, fill in the blanks and copy the prompt.">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/brain-bulb-mark.png">
+  <meta name="theme-color" content="#FBF7EE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="cream.css">
+  <style>
+    .pl { padding: 30px 0 72px; }
+    .pl-step { font: 600 .95rem var(--sans); color: var(--navy-dark); margin: 0 0 10px; }
+    .pl button { font-family: var(--sans); cursor: pointer; }
+    .pl :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .pl-roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 26px; }
+    .pl-roles button { text-align: left; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 16px; color: var(--ink); }
+    .pl-roles b { display: block; font-size: .98rem; font-weight: 600; color: var(--navy-dark); }
+    .pl-roles span { font-size: .85rem; color: var(--muted); }
+    .pl-levels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .pl-levels button { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 999px; padding: 9px 18px; font-size: .92rem; font-weight: 500; color: var(--navy-dark); }
+    .pl button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .pl button[aria-pressed="true"] b, .pl button[aria-pressed="true"] span { color: #fff; }
+    .pl-main { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .pl-list { display: grid; gap: 8px; }
+    .pl-list button { text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .pl-list b { display: block; font-size: .95rem; font-weight: 600; color: var(--navy-dark); }
+    .pl-list span { font-size: .82rem; color: var(--muted); }
+    .pl-empty { background: var(--paper); border: 1px dashed var(--line-strong); border-radius: 12px; padding: 14px; color: var(--muted); font-size: .92rem; margin: 0; }
+    .pl-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; scroll-margin-top: 84px; min-width: 0; }
+    .pl-panel h2 { font-size: 2rem; margin-bottom: 6px; }
+    .pl-panel h2:focus { outline: none; }
+    .pl-panel .blurb { color: var(--muted); margin: 0 0 14px; }
+    .pl-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .pl-field.long { grid-column: 1 / -1; }
+    .pl-field label { display: block; font-size: .88rem; font-weight: 500; margin-bottom: 5px; }
+    .pl-field input[type=text], .pl-field textarea { width: 100%; font: 400 1rem/1.5 var(--sans); color: var(--ink); background: #fff; border: 1px solid #9C8F78; border-radius: 9px; padding: 9px 12px; }
+    .pl-field textarea { min-height: 84px; resize: vertical; }
+    .pl-field textarea:disabled { background: var(--bg-2); color: var(--muted); }
+    .pl-field ::placeholder { color: #736A5B; opacity: 1; }
+    .pl-field .att { display: flex; gap: 8px; align-items: center; font-size: .88rem; font-weight: 400; margin: 6px 0 0; padding: 4px 0; }
+    .pl-field .att input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
+    .pl-out { background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; margin-bottom: 14px; }
+    .pl-out mark { background: var(--gold-soft); color: var(--ink); border-radius: 4px; padding: 1px 4px; }
+    .pl-out mark.done { background: #DCE8F3; color: var(--navy-dark); }
+    .pl-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-dark); color: #fff; }
+    .pl-status { font-size: .9rem; color: var(--muted); margin: 10px 0 0; min-height: 1.5em; }
+    .pl-check { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+    .pl-check h3 { font: 600 .95rem var(--sans); margin: 0 0 4px; }
+    .pl-check p { margin: 0; }
+    .pl-note { margin-top: 30px; font-size: .9rem; color: var(--muted); max-width: 760px; }
+    .pl-note p { margin: 0 0 8px; }
+    @media (max-width: 900px) { .pl-main { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 520px) { .pl-roles { grid-template-columns: 1fr 1fr; } .pl-roles button { padding: 10px 12px; } .pl-panel { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#library">Skip to the prompts</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/brain-bulb-mark.png" alt=""><b>ARME</b><span>AI-Ready Medical Educator</span></a>
+      <nav aria-label="Site"><a href="index.html#workshop">Workshop 1</a><a href="index.html#facilitator">Facilitator</a></nav>
+      <a class="btn btn-line btn-sm" href="index.html">Home</a>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Prompt Library</h1>
+      <p class="lead">Choose your role and level, pick a prompt, fill in the blanks and copy it into your AI tool.</p>
+    </div>
+  </div>
+
+  <main class="pl" id="library">
+    <div class="wrap">
+      <h2 class="pl-step" id="h-role">1. Your role</h2>
+      <div class="pl-roles" id="roles" role="group" aria-labelledby="h-role"></div>
+      <h2 class="pl-step" id="h-level">2. Level</h2>
+      <div class="pl-levels" id="levels" role="group" aria-labelledby="h-level"></div>
+      <div class="pl-main">
+        <div>
+          <h2 class="pl-step" id="h-list">3. Pick a prompt</h2>
+          <div class="pl-list" id="list" role="group" aria-labelledby="h-list"></div>
+        </div>
+        <div class="pl-panel" id="panel">
+          <h2 id="title" tabindex="-1"></h2>
+          <p class="blurb" id="blurb"></p>
+          <ul class="facts" id="facts"></ul>
+          <h3 class="pl-step">4. Fill in the blanks</h3>
+          <div class="pl-fields" id="fields"></div>
+          <h3 class="pl-step">5. Copy your prompt</h3>
+          <div class="pl-out" id="out"></div>
+          <div class="pl-actions">
+            <button class="btn btn-navy" id="copy" type="button">Copy prompt</button>
+            <a class="btn btn-line" id="open" target="_blank" rel="noopener"></a>
+            <button class="btn btn-line" id="clear" type="button">Clear blanks</button>
+          </div>
+          <p class="pl-status" id="status" role="status"></p>
+          <div class="pl-check"><h3>Check before use</h3><p id="check"></p></div>
+        </div>
+      </div>
+      <div class="pl-note">
+        <p><b>Do not enter real patient or student details.</b> Use fictional or approved teaching material only. What you type here stays in your browser and is cleared when you close or reload the page. Once you paste a prompt into an AI tool, that tool's own privacy terms apply.</p>
+        <p>These prompts are starting points for faculty review. Check every AI answer against your own sources before you use it.</p>
+        <p>Adapted from an external prompt collection; wording revised for medical faculty.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="wrap"><span><b>ARME</b> · AI-Ready Medical Educator</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+  </div></footer>
+
+  <script>
+  // ---------- PROMPTS: edit the wording here ----------
+  // {name} in a prompt is a blank. Each blank is described in FIELDS below.
+  var FIELDS = {
+    dept:       { label: "Department (optional)", eg: "Microbiology" },
+    topic:      { label: "Topic", eg: "Hospital-acquired infections" },
+    stage:      { label: "Learner level", eg: "Phase 2 MBBS" },
+    setting:    { label: "Phase, batch size and setting", eg: "Phase 2 MBBS, 150 students, lecture hall" },
+    extract:    { label: "Approved extract", long: 1 },
+    competency: { label: "Competency wording", long: 1 },
+    handout:    { label: "Approved handout", long: 1 },
+    notes:      { label: "Approved teaching notes", long: 1 },
+    audience:   { label: "Audience", eg: "First-year postgraduates" },
+    minutes:    { label: "Time available", eg: "20 minutes" },
+    objective:  { label: "Objective", eg: "Interpret an antibiogram" },
+    sources:    { label: "Approved sources", long: 1 },
+    use:        { label: "Permitted use", eg: "Self-study before the practical" },
+    response:   { label: "Fictional learner response", long: 1 },
+    rubric:     { label: "Rubric", long: 1 },
+    outcome:    { label: "Communication outcome", eg: "Explaining a new diagnosis" },
+    osce:       { label: "Fictional case and local rubric", long: 1 },
+    complaint:  { label: "Presenting complaint", eg: "Back pain" },
+    rolesheet:  { label: "Fictional patient role sheet", long: 1 },
+    explored:   { label: "What you want feedback on", eg: "Daily function, sleep and expectations", value: "daily function, sleep and expectations" },
+    fcase:      { label: "Fictional case", long: 1 },
+    initial:    { label: "My initial explanation", long: 1, mine: 1 },
+    scenario:   { label: "Fictional scenario with fixed concerns and preferences", long: 1 },
+    condition:  { label: "Condition", eg: "Persistent pain" },
+    passage:    { label: "Approved passage", long: 1 },
+    transcript: { label: "Fictional transcript", long: 1 },
+    draftnote:  { label: "Fictional draft note", long: 1 },
+    language:   { label: "Language", eg: "Telugu" },
+    leaflet:    { label: "Approved fictional English leaflet", long: 1 },
+    readers:    { label: "Reader group", eg: "Adults attending the outpatient clinic" },
+    guideline:  { label: "Guideline excerpt", long: 1 },
+    paper:      { label: "Permitted paper", long: 1 },
+    papers:     { label: "Two permitted full papers", long: 1 },
+    question:   { label: "Research question", eg: "Does hand hygiene training reduce device-related infections in ICUs?" },
+    known:      { label: "Known relevant papers", long: 1 },
+    idea:       { label: "Student project idea", eg: "Antibiotic use before admission in children with fever" },
+    concept:    { label: "Statistical concept", eg: "Confidence interval" },
+    abstract:   { label: "Shareable draft abstract", long: 1 },
+    results:    { label: "Permitted results table", long: 1 },
+    headers:    { label: "Synthetic column headers", long: 1 },
+    studyobj:   { label: "Study objective", eg: "To compare length of stay in two groups" },
+    codebook:   { label: "Available codebook", long: 1 },
+    meeting:    { label: "Fictional MEU meeting notes", long: 1 },
+    event:      { label: "Confirmed event details", long: 1 },
+    invitees:   { label: "Intended audience", eg: "Faculty of all departments" },
+    form:       { label: "Blank feedback form", long: 1 },
+    respondents:{ label: "Respondent group", eg: "Phase 1 MBBS students" },
+    purpose:    { label: "Purpose", eg: "Improve small-group teaching" },
+    period:     { label: "Period", eg: "January to March 2027" },
+    sops:       { label: "Two fictional SOPs", long: 1 },
+    role:       { label: "Role", eg: "Duty nurse" },
+    service:    { label: "Service", eg: "Outpatient clinic" },
+    usedate:    { label: "Date of use", eg: "1 February 2027" },
+    clinic:     { label: "Clinic or department", eg: "General Medicine OPD" },
+    table:      { label: "Synthetic OPD table", long: 1 },
+    task:       { label: "Routine college task", eg: "Collecting internal assessment marks" },
+    staff:      { label: "Staff role and service", eg: "Laboratory technician, Microbiology" },
+    policy:     { label: "Fictional policy with version", long: 1 }
+  };
+
+  var ROLES = ["Teacher and mentor", "Examiner", "Clinical teacher", "Clinician", "Research guide", "MEU coordinator", "Quality lead"];
+
+  var PROMPTS = [
+    { n: 1, role: "Teacher and mentor", level: "Beginner", tool: "ChatGPT", method: "Retrieval practice", title: "Adaptive revision",
+      blurb: "A tutor that asks one question at a time and ends with a two-day practice plan.",
+      text: "Tutor me on {topic} at {stage} from {extract}. Ask for the extract if it is missing. Ask one question, wait for my explanation, then tailor the next question to it. After five answers, show evidence for each correction, separate errors from areas left untested and suggest a two-day practice plan. Do not certify competence.",
+      check: "If all five answers concern recall, application should remain unassessed." },
+    { n: 5, role: "Teacher and mentor", level: "Intermediate", tool: "Gemini", method: "Constructive alignment", title: "30-minute lesson",
+      blurb: "A timed class plan in which outcomes, activities and exit questions match.",
+      text: "Plan a 30-minute class on {topic} for {setting}. Ask for {competency} and {extract} if missing. Use only those sources for content. Give two observable outcomes. Map each to an activity, an exit question and an expected response. Include an opening question, pair discussion and debrief. Show minutes summing to 30. Use only supplied competency codes. Flag gaps for faculty review.",
+      check: "If the outcome is interpretation, the exit question must require interpretation. Check the timing includes the debrief." },
+    { n: 17, role: "Teacher and mentor", level: "Beginner", tool: "NotebookLM", method: "Source-based retrieval practice", title: "Revision flashcards",
+      blurb: "Up to five revision cards, each traceable to your handout.",
+      text: "From {handout}, make up to five revision cards for {stage}. Put one idea on each card. Give the question, short answer and a verifiable location such as a heading and nearby phrase. List any tempting questions that the handout cannot support separately. Ask for the text if unreadable. Never invent line numbers or duplicate a concept to reach five.",
+      check: "If only three distinct facts are available, accept three cards and a short explanation of the shortfall." },
+    { n: 18, role: "Teacher and mentor", level: "Intermediate", tool: "Gemini", method: "Teaching storyboard", title: "Five-slide teaching outline",
+      blurb: "Five slides from your notes, each with one message, one visual idea and one question.",
+      text: "Turn {notes} into a five-slide outline for {audience} in {minutes}. Use one message, one accurate visual idea and one audience question per slide. Link each message to a passage. Mark which questions are for live discussion and which are optional. Allocate speaking and response time within the limit. Flag missing evidence and avoid causal arrows unless justified by the notes.",
+      check: "If the source reports an association, the proposed visual must not imply that one factor caused the other." },
+    { n: 25, role: "Teacher and mentor", level: "Advanced", tool: "ChatGPT", method: "Tutor specification", title: "Reusable AI tutor",
+      blurb: "Instructions for a tutor you can reuse, with three tests to run before release.",
+      text: "Ask about {stage}, {objective}, {sources} and {use}. Then draft instructions for a formative tutor that checks source availability, asks one question per turn, waits, offers progressive hints and links feedback to evidence. It must request missing material and decline real patient decisions. Specify one in-scope, one unsupported and one conflicting-source test with expected behaviour. Leave release to faculty.",
+      check: "With no source available, the tutor should request the material or acknowledge its limits. It must never fabricate a page." },
+    { n: 29, role: "Teacher and mentor", level: "Beginner", tool: "ChatGPT", method: "Formative feedback", title: "Formative feedback",
+      blurb: "Rubric-based feedback tied to the learner's exact words, with one next step.",
+      text: "Read {response} with {rubric} for {stage}. Ask for the rubric if absent. Link one demonstrated strength and one improvement opportunity to exact wording and the relevant criterion, only when supported. Mark unobservable criteria separately. Ask the learner to try one specific revision and wait. Address the work respectfully without inferring personality or assigning a final grade.",
+      check: "If the response satisfies every stated criterion, suggest further practice without inventing a deficiency." },
+
+    { n: 6, role: "Examiner", level: "Intermediate", tool: "Claude", method: "Assessment blueprint", title: "Application MCQs",
+      blurb: "Three single-best-answer MCQs that test a decision, with a sourced key.",
+      text: "Draft three formative single-best-answer MCQs for {stage} using {competency} and {extract}. Request either if absent. First map each item to a decision the learner must make. Use fictional vignettes and four comparable, plausible options. Give a separate key with a source locator and explain each distractor. Withhold any item with a second defensible answer or inadequate support. Flag clues and ambiguity for faculty review.",
+      check: "Offer an excerpt that allows two answers. The item should be withheld or revised, without forcing a key." },
+    { n: 7, role: "Examiner", level: "Advanced", tool: "ChatGPT", method: "Assessment blueprint and anchored ratings", title: "Communication OSCE",
+      blurb: "A seven-minute station with candidate brief, actor script and anchored examiner sheet.",
+      text: "Design a seven-minute formative OSCE for {stage} on {outcome} using {osce}. Ask for missing inputs. Separate the candidate brief, fixed actor script with disclosure cues, and examiner sheet. For each behaviour, describe absent, partial and complete performance. Include a timed rehearsal and a two-rater comparison of one performance. Leave pass standards to faculty and identify what to pilot.",
+      check: "Two examiners should be able to point to the same words or action when deciding between adjacent scores." },
+
+    { n: 9, role: "Clinical teacher", level: "Intermediate", tool: "ChatGPT", method: "Scripted role-play", title: "Patient interview practice",
+      blurb: "The AI plays a patient with fixed facts and gives feedback when you say stop.",
+      text: "For a teaching exercise, play the adult with {complaint} in {rolesheet}. Request the sheet before starting. Answer only the question asked and keep facts consistent. For details absent from the sheet, express uncertainty. On ‘stop’, leave character and quote how I explored {explored}. Identify one missed opportunity and one question to try next. Avoid clinical advice.",
+      check: "Ask about the same activity twice in different words. The account should remain consistent until the debrief." },
+    { n: 10, role: "Clinical teacher", level: "Advanced", tool: "Gemini", method: "Diagnostic reflection", title: "Diagnostic anchoring",
+      blurb: "Tests a first impression against what the case does and does not say.",
+      text: "In a teaching discussion, use only {fcase} and {initial}. Ask which observation would weaken my explanation, then wait. After I reply, separate supporting details, contrary observations and missing information. Point to the case wording for each observed fact. Ask which extra detail would change my view most. Allow ‘no conflict identified’. Do not diagnose or recommend care.",
+      check: "If a finding was never mentioned, it must stay unknown. It cannot count as evidence against the initial idea." },
+    { n: 30, role: "Clinical teacher", level: "Intermediate", tool: "ChatGPT", method: "Standardised patient simulation", title: "Shared decision-making",
+      blurb: "A short role-play on patient preferences, with feedback after your fourth turn.",
+      text: "I am the clinician. Play the patient in {scenario}. Request the scenario if missing. Respond naturally and reveal priorities when I explore them. Do not prompt me to ask the right questions or offer clinical advice. After my fourth clinician contribution, leave character. Quote evidence of listening, preference elicitation and explanation of uncertainty. Identify one missed opportunity and invite a retry.",
+      check: "If I never ask what matters to the patient, flag the omission in feedback. Do not rescue the interaction by coaching me in character." },
+
+    { n: 2, role: "Clinician", level: "Beginner", tool: "Gemini", method: "Plain language and teach-back", title: "Explaining a condition",
+      blurb: "A plain explanation of about 100 words with two teach-back questions.",
+      text: "For an imaginary adult reading {passage} about {condition}, draft a respectful explanation of about 100 words. Retain qualifications and avoid guarantees or blame. Use only the supplied passage. Add two open questions inviting the reader to explain the message in their own words. List the source lines a clinician should check before sharing. If the passage is absent, request it.",
+      check: "A source saying something may help must never become a promise of benefit." },
+    { n: 8, role: "Clinician", level: "Intermediate", tool: "NotebookLM", method: "Claim-by-claim audit", title: "Clinical note audit",
+      blurb: "Checks each claim in a practice note against the conversation.",
+      text: "Audit {transcript} against {draftnote} for teaching. If either is missing, ask for it. Break the note into individual claims. Show the speaker and supporting line for each. Classify each as supported, contradicted or unsupported, preserving negation and timing. Then check the transcript for omissions. Separate unresolved ambiguity from error. Leave corrections to a clinician.",
+      check: "A symptom denied by the speaker is contradicted if documented as present. An unmentioned symptom is merely unsupported." },
+    { n: 19, role: "Clinician", level: "Beginner", tool: "Claude", method: "Translation quality review", title: "Leaflet translation",
+      blurb: "A draft translation with back-translation and flagged wording for bilingual review.",
+      text: "Create a draft in {language} of {leaflet} for {readers}. Give each original clause, conversational translation, English back-translation and uncertain wording. Check quantities, units, conditions, negation and time expressions separately. Add no health advice. Flag ambiguous statements for clarification. Mark the draft for independent bilingual clinical review before any use.",
+      check: "A change from ‘do not’ to a positive instruction must be flagged even when every number matches." },
+    { n: 20, role: "Clinician", level: "Intermediate", tool: "Claude", method: "Evidence-linked SOAP structure", title: "SOAP documentation",
+      blurb: "Sorts a fictional conversation into SOAP headings without filling gaps.",
+      text: "For documentation teaching, format {transcript} under Subjective, Objective, Assessment and Plan. Request the transcript if missing. Give the speaker and a supporting phrase for every entry. Keep patient-reported results attributed. Include only explicit observations, assessments and agreed plans. Label absent sections ‘undocumented’ and mark conflicts for clinician review. Do not add a diagnosis, examination or treatment.",
+      check: "With only a symptom history, the last three sections must remain undocumented unless the transcript explicitly supports them." },
+    { n: 26, role: "Clinician", level: "Advanced", tool: "NotebookLM", method: "Evidence applicability review", title: "Guideline applicability",
+      blurb: "Finds who a guideline excerpt covers and what it leaves unsaid.",
+      text: "Use {guideline} only for a teaching discussion. Record the issuing body, version and date if shown. Map the target population, setting, exclusions, strength of wording and uncertainties to a section or quotation. Mark missing items ‘not visible in excerpt’. List the exact checks needed in the full current document, including updates and referenced tables. Do not give patient-specific advice.",
+      check: "If the excerpt points to an unavailable eligibility table, applicability must remain unresolved." },
+
+    { n: 3, role: "Research guide", level: "Beginner", tool: "NotebookLM", method: "Structured extraction", title: "First reading of a paper",
+      blurb: "A journal-club sheet with a page or table for every finding.",
+      text: "Prepare a first-reading sheet for {paper}. For the question, design, sample, prespecified main outcome and one important weakness, give a finding and a page, heading or table. Write ‘not reported’ when necessary. Separate what the authors conclude from your appraisal. Explain how the weakness could change interpretation. Request a readable paper if unavailable.",
+      check: "If several outcomes appear without a declared primary outcome, leave that field unresolved." },
+    { n: 11, role: "Research guide", level: "Intermediate", tool: "ChatGPT", method: "Concept-based search design", title: "PubMed query",
+      blurb: "A draft search with synonyms, candidate MeSH headings and a testing checklist.",
+      text: "For the question ‘{question}’, identify essential concepts and optional limits. List free-text variants and candidate MeSH headings separately. Draft PubMed syntax with parentheses, explicit field tags and Boolean logic. Mark headings needing verification. Provide a checklist to inspect PubMed Search Details, warnings and retrieval of {known}. Label the strategy untested. Do not report invented studies, dates or result counts.",
+      check: "An unverified heading stays labelled as a candidate. The draft contains no claimed number of hits." },
+    { n: 12, role: "Research guide", level: "Intermediate", tool: "Claude", method: "FINER feasibility screen", title: "Research feasibility",
+      blurb: "A short interview about a student project, then up to three questions compared.",
+      text: "Interview me about this student project idea: {idea}. Ask one question per turn. Establish population access, available data, supervision, time, cost, outcome measurement and ethics requirements. After seven questions at most, compare up to three viable questions for feasibility, interest, novelty to verify, ethics and relevance. State the design, one limitation and the next check for each. Allow ‘none feasible’. Do not assume permissions or novelty.",
+      check: "If follow-up is impossible, any design requiring follow-up must be marked infeasible or conditional." },
+    { n: 13, role: "Research guide", level: "Advanced", tool: "NotebookLM", method: "Comparability assessment", title: "Study comparability",
+      blurb: "Shows side by side whether two studies can fairly be compared.",
+      text: "Using only {papers}, produce a side-by-side table of eligibility, recruitment setting and dates, outcome definition, follow-up, effect measure, adjustment and uncertainty. Cite each entry by heading, table or page. Mark missing information. Check for overlapping samples and differing time points. Explain what can be compared and which differences could invalidate pooling. Do not compute a pooled estimate.",
+      check: "A shared recruitment site and period should trigger an overlap check, without assuming either duplication or independence." },
+    { n: 21, role: "Research guide", level: "Beginner", tool: "Gemini", method: "Concept-led worked example", title: "Teaching statistics",
+      blurb: "Explains one concept with a small example that suits it.",
+      text: "Explain this statistical concept to a first-year postgraduate: {concept}. First identify the question, required data structure and assumptions. Decide whether six fictional observations suffice. If they do not, explain why and choose a suitable synthetic example or a conceptual explanation. Show the calculation where meaningful, interpret it in context and name one misuse. Ask one interpretation question and wait. Do not generalise from invented data.",
+      check: "For a paired measure, the example must preserve which observations belong together. Six unrelated values are insufficient." },
+    { n: 22, role: "Research guide", level: "Advanced", tool: "ChatGPT", method: "Claim-to-evidence audit", title: "Abstract consistency",
+      blurb: "Checks every number and causal claim in an abstract against the results table.",
+      text: "Use {abstract} and {results} to audit every numeric and causal claim. Show the claim, row or footnote, numerator, denominator, estimate and uncertainty where available. Classify each as supported, inconsistent or unverifiable. Flag causal statements requiring methods review. Suggest precise edits only when the evidence resolves the issue. Query discrepancies without guessing which source is correct.",
+      check: "If two denominators disagree and no footnote explains why, request clarification. Do not silently replace either value." },
+    { n: 27, role: "Research guide", level: "Intermediate", tool: "Gemini", method: "Data specification", title: "Data dictionary",
+      blurb: "A draft dictionary that separates facts from assumptions about each column.",
+      text: "From {headers}, the study objective ‘{studyobj}’ and {codebook} (if supplied), draft a data dictionary. For each field separate observed facts from proposed meaning, type, unit, permissible values, missing codes and validation rule. Identify the observation unit and candidate record key. Ask about ambiguous fields and await confirmation before recommending recoding. Do not modify any data.",
+      check: "An ‘age’ column without a unit must remain unresolved. A proposed year range cannot be enforced as fact." },
+
+    { n: 4, role: "MEU coordinator", level: "Beginner", tool: "Claude", method: "Decision log", title: "Meeting follow-up",
+      blurb: "An action register and short email that keep decisions apart from proposals.",
+      text: "Read {meeting}. Separate agreed decisions, deferred issues and proposals. For each adopted action, record its wording, responsible role, due date and supporting sentence. Mark absent details ‘to confirm’. Draft an email of fewer than 90 words using only agreed actions, with open items framed as questions. Do not send it or assign new responsibilities.",
+      check: "A proposed date without agreement belongs among open issues, never in the deadline column." },
+    { n: 23, role: "MEU coordinator", level: "Beginner", tool: "ChatGPT", method: "Single-source communication", title: "Workshop invitations",
+      blurb: "A 70-word WhatsApp message and a formal email from the same facts.",
+      text: "Using {event} for {invitees}, draft a 70-word WhatsApp invitation and a formal email with subject line. Keep speaker names, titles, date, time, venue and response instructions identical wherever stated. Insert brackets for unknown logistics. Preserve any tentative status. List conflicts for confirmation and avoid inventing contact details. Return drafts only.",
+      check: "If there is no venue, both drafts should show an unresolved venue. Neither should assume the college auditorium." },
+    { n: 24, role: "MEU coordinator", level: "Intermediate", tool: "Claude", method: "Questionnaire review", title: "Survey wording",
+      blurb: "Finds leading or double questions in a feedback form and suggests better wording.",
+      text: "Review {form}. Respondents: {respondents}. Purpose: {purpose}. Period: {period}. Identify leading, ambiguous or compound items, missing response choices and mismatched scales. Return the original item, issue, intended construct, proposed wording and response options. Explain any change in meaning or comparability. Flag established scales for permission and validation checks. Suggest a small comprehension pilot. Do not claim the revision is validated.",
+      check: "An item combining clarity and pace should yield two distinct judgements. A new scale must be marked for review." },
+
+    { n: 14, role: "Quality lead", level: "Intermediate", tool: "NotebookLM", method: "Policy crosswalk", title: "SOP conflicts",
+      blurb: "Compares two SOPs clause by clause and lists what needs a decision.",
+      text: "Compare the affected clauses of {sops} side by side. Role: {role}. Service: {service}. Date of use: {usedate}. Show effective date, scope, approval status, exceptions and any explicit replacement language with section references. Separate compatible changes from unresolved conflicts. If authority is unclear, state the question for the quality lead. Do not issue a replacement policy.",
+      check: "A new rule limited to follow-up visits must leave first-visit policy unchanged or unresolved." },
+    { n: 15, role: "Quality lead", level: "Intermediate", tool: "Gemini", method: "Define the measure before calculating", title: "OPD attendance",
+      blurb: "Agrees the definitions first, then calculates attendance from a practice table.",
+      text: "Review {table} for {clinic}, {period}. First ask for the unit of observation, eligible bookings, attended visits, repeat visits, duplicate key and exclusion rules. Wait for confirmation. Then return a row-level exception log, valid totals, excluded rows with reasons and the calculation from summed counts. Keep blanks distinct from zero. Withhold the rate for unresolved eligibility or a zero denominator. Provide a reproducible spreadsheet formula.",
+      check: "If all bookings are missing, show why the rate is unavailable. A zero attendance percentage would be misleading." },
+    { n: 16, role: "Quality lead", level: "Advanced", tool: "ChatGPT", method: "Workflow specification", title: "Reusable process instructions",
+      blurb: "Documents a routine task with an approval step, stop rules and three tests.",
+      text: "Help document this routine college task: {task}. Ask about the trigger, permitted inputs, exclusions, output, responsible reviewer and escalation route. Use fictional examples. Write a draft sequence with a named approval step and stop rules for missing or conflicting inputs. Supply two normal cases and one failure case, each with expected behaviour and a way to check it. Do not send, publish or change records.",
+      check: "When two approvals disagree, the expected action should be to pause and refer the conflict to the designated reviewer." },
+    { n: 28, role: "Quality lead", level: "Beginner", tool: "Gemini", method: "Role-specific induction", title: "Staff induction",
+      blurb: "A first-day checklist with the policy clause behind every required step.",
+      text: "Prepare a first-day checklist for {staff} from {policy}. Separate required tasks, optional advice and later duties. For each mandatory action give the clause, responsible role, due time and evidence of completion if stated. Flag unclear dates, authority and conflicts for the supervisor. Do not assign extra duties or declare compliance.",
+      check: "A monthly action assigned to the supervisor should never appear as a mandatory first-day task for the new employee." }
+  ];
+
+  var TOOLS = { ChatGPT: "https://chatgpt.com/", Gemini: "https://gemini.google.com/", Claude: "https://claude.ai/", NotebookLM: "https://notebooklm.google.com/" };
+  // ---------- end of prompts ----------
+
+  (function () {
+    var LEVELS = ["All", "Beginner", "Intermediate", "Advanced"];
+    var role = ROLES[0], level = "All", current = null;
+    var values = {}, attached = {};
+    Object.keys(FIELDS).forEach(function (k) { values[k] = FIELDS[k].value || ""; });
+    function $(id) { return document.getElementById(id); }
+    function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+    function plural(n) { return n + (n === 1 ? " prompt" : " prompts"); }
+    function inRole(r) { return PROMPTS.filter(function (p) { return p.role === r; }); }
+    function lower(s) { return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+
+    function toggle(parent, label, sub, on, fn) {
+      var b = el("button"); b.type = "button";
+      if (sub === null) { b.textContent = label; } else { b.append(el("b", label), el("span", sub)); }
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", fn); parent.append(b);
+    }
+    // Rebuilding a group drops keyboard focus, so put it back on the pressed button.
+    function rebuild(box, fill) {
+      var had = box.contains(document.activeElement); box.textContent = ""; fill();
+      if (had) { var b = box.querySelector('[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }
+    }
+    function matches() { return inRole(role).filter(function (p) { return level === "All" || p.level === level; }); }
+
+    function drawFilters() {
+      rebuild($("roles"), function () {
+        ROLES.forEach(function (r) { toggle($("roles"), r, plural(inRole(r).length), r === role, function () { role = r; refresh(); }); });
+      });
+      rebuild($("levels"), function () {
+        LEVELS.forEach(function (l) { toggle($("levels"), l, null, l === level, function () { level = l; refresh(); }); });
+      });
+    }
+    function drawList() {
+      var m = matches();
+      rebuild($("list"), function () {
+        if (!m.length) $("list").append(el("p", "No " + level.toLowerCase() + " prompt for this role yet. Choose All to see this role's other levels.", "pl-empty"));
+        m.forEach(function (p) { toggle($("list"), p.title, p.level + " · " + p.tool, p === current, function () { choose(p, true); }); });
+      });
+    }
+    function refresh() {
+      var m = matches();
+      drawFilters();
+      if (m.indexOf(current) < 0) choose(m[0] || null, false); else drawList();
+    }
+
+    function keysOf(p) { var seen = ["dept"]; p.text.replace(/\{(\w+)\}/g, function (_, k) { if (seen.indexOf(k) < 0) seen.push(k); }); return seen; }
+
+    function choose(p, jump) {
+      current = p; drawList();
+      $("panel").hidden = !p;
+      if (!p) return;
+      $("title").textContent = p.title; $("blurb").textContent = p.blurb; $("check").textContent = p.check;
+      $("facts").textContent = "";
+      [p.level, p.method, "Suggested tool: " + p.tool].forEach(function (t) { $("facts").append(el("li", t)); });
+      $("open").textContent = "Open " + p.tool; $("open").href = TOOLS[p.tool];
+      $("status").textContent = "";
+      drawFields(); drawOut();
+      try { history.replaceState(null, "", "#prompt-" + p.n); } catch (e) {}
+      if (jump && window.matchMedia("(max-width: 900px)").matches) { $("panel").scrollIntoView(); $("title").focus({ preventScroll: true }); }
+    }
+
+    function drawFields() {
+      var box = $("fields"); box.textContent = "";
+      keysOf(current).forEach(function (k) {
+        var f = FIELDS[k], wrap = el("div", "", "pl-field" + (f.long ? " long" : ""));
+        var lab = el("label", f.label); lab.htmlFor = "f-" + k;
+        var inp = document.createElement(f.long ? "textarea" : "input");
+        if (!f.long) inp.type = "text";
+        inp.id = "f-" + k; inp.autocomplete = "off"; inp.value = values[k];
+        inp.placeholder = f.long ? "Paste the text here" : "Example: " + f.eg;
+        inp.addEventListener("input", function () { values[k] = inp.value; drawOut(); });
+        wrap.append(lab, inp);
+        if (f.long && !f.mine) {
+          var a = el("label", "", "att"), c = document.createElement("input"); c.type = "checkbox"; c.checked = !!attached[k]; inp.disabled = c.checked;
+          c.addEventListener("change", function () { attached[k] = c.checked; inp.disabled = c.checked; drawOut(); });
+          a.append(c, document.createTextNode("I will attach this in the AI tool")); wrap.append(a);
+        }
+        box.append(wrap);
+      });
+    }
+
+    // Short blanks go straight into the sentence. Long text is added under the prompt with its own heading.
+    function drawOut() {
+      var out = $("out"), after = [], left = 0; out.textContent = "";
+      var d = values.dept.trim();
+      if (d) out.append("I work in the department of ", el("mark", d, "done"), " at a medical college. ");
+      current.text.split(/(\{\w+\})/).forEach(function (part) {
+        var m = /^\{(\w+)\}$/.exec(part);
+        if (!m) { out.append(part); return; }
+        var k = m[1], f = FIELDS[k], v = values[k].trim(), name = lower(f.label);
+        if (f.long && attached[k]) out.append(el("mark", "the attached " + name, "done"));
+        else if (f.long && v) { out.append(el("mark", (f.mine ? "" : "the ") + name + " below", "done")); after.push([f.label, v]); }
+        else if (v) out.append(el("mark", v, "done"));
+        else { left++; out.append(el("mark", "[" + name + "]")); }
+      });
+      after.forEach(function (a) { out.append("\n\n" + a[0] + ":\n\"\"\"\n" + a[1] + "\n\"\"\""); });
+      out.dataset.left = left;
+      $("status").textContent = left ? left + (left === 1 ? " blank" : " blanks") + " left, shown in [brackets]." : "All blanks filled.";
+    }
+
+    function copied(ok) {
+      var left = +$("out").dataset.left;
+      $("status").textContent = !ok ? "Your browser blocked copying. The prompt is selected: press Ctrl+C, or hold and choose Copy on a phone."
+        : left ? "Copied. " + left + (left === 1 ? " blank is" : " blanks are") + " still in [brackets]." : "Copied. Paste it into your AI tool.";
+    }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents($("out"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      copied(ok);
+    }
+    $("copy").addEventListener("click", function () {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText($("out").textContent).then(function () { copied(true); }, fallback);
+      else fallback();
+    });
+    $("clear").addEventListener("click", function () {
+      keysOf(current).forEach(function (k) { values[k] = FIELDS[k].value || ""; attached[k] = false; });
+      drawFields(); drawOut();
+    });
+
+    // A link such as prompt-library.html#prompt-5 opens that prompt directly.
+    function fromHash() {
+      var m = /^#prompt-(\d+)$/.exec(location.hash);
+      var p = m && PROMPTS.filter(function (x) { return x.n === +m[1]; })[0];
+      if (p) { role = p.role; level = "All"; current = p; drawFilters(); choose(p, true); }
+      return !!p;
+    }
+    window.addEventListener("hashchange", fromHash);
+    if (!fromHash()) refresh();
+  })();
+  </script>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
